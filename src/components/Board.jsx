@@ -3,7 +3,7 @@ import Task from './Task';
 
 const Board = () => {
 
-  const [totalTasks, setTotalTasks] = useState(2);
+  const [totalTasks, setTotalTasks] = useState(20);
   
 
   const increment = () => {
@@ -22,7 +22,7 @@ const Board = () => {
       <h2>Tasks ({totalTasks})</h2>
       <button>Clone Task</button>
       <button onClick={increment}>Create Task</button>
-      <ul>
+      <ul className='task-container'>
       {Array.from(Array(totalTasks).keys()).map((i) => (
         <li key={i}><Task id={i}/></li>
       ))}
