@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import ModalBox from './ModelBox';
+
 
 // eslint-disable-next-line react/prop-types
 const Task = ({ id, setKeys, setTotalTasks }) => {
@@ -10,6 +12,8 @@ const Task = ({ id, setKeys, setTotalTasks }) => {
   const[isUpdateClicked, setIsUpdateClicked] = useState(false);
 
   const[isDelete, setIsDelete] = useState(false);
+
+  const[isOpen,setIsOpen] = useState(false);
   
 
 
@@ -37,13 +41,16 @@ const Task = ({ id, setKeys, setTotalTasks }) => {
   
 
 
-  return <>
-            <p>{id}</p>
+  return (
+            <>
+            <p onClick={() => setIsOpen(true)} >{id}</p>
             {!isUpdateClicked && <button onClick={() => setIsUpdateClicked(!isUpdateClicked)}>Update</button>}
             {isUpdateClicked && <div> <input type="text" name="" id="" value={updateName} onChange={(e) => setUpdateName(e.target.value)} /></div>}
             {isUpdateClicked && <button onClick={() => setIsUpdateClicked(!isUpdateClicked)} >Update</button>}
-            <button onClick={() => setIsDelete(true)} >Delete</button>
-        </>;
+            <button onClick={() => setIsDelete(true)} >Delete</button> 
+            <ModalBox  isOpen={isOpen} setIsOpen={setIsOpen} id={id} /> 
+            </>
+  )
 };
 
 export default Task;
