@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 // eslint-disable-next-line react/prop-types
-const Task = ({ id, setKeys }) => {
+const Task = ({ id, setKeys, setTotalTasks }) => {
 
   const [taskName, setTaskName] = useState('');
 
@@ -9,16 +9,8 @@ const Task = ({ id, setKeys }) => {
   const [updateName, setUpdateName] = useState('');
   const[isUpdateClicked, setIsUpdateClicked] = useState(false);
 
-  // useEffect(() => {
-  //   if (taskName) {
-  //     const storedName = sessionStorage.getItem(taskName);
-
-  //     if (!storedName) {
-  //       sessionStorage.setItem(taskName, taskName);
-  //     }
-  //   }
-
-  // }, [taskName, id]);
+  const[isDelete, setIsDelete] = useState(false);
+  
 
 
   useEffect(() => {
@@ -31,12 +23,17 @@ const Task = ({ id, setKeys }) => {
       if (storedName) {
         sessionStorage.removeItem(id)
         sessionStorage.setItem(updateName, updateName);
-        setKeys([...Object.keys(sessionStorage)]);
+        updateName('');
       }
       setIsUpdateClicked('');
-      // setTaskName();
+    }else if(isDelete)
+    {
+      sessionStorage.removeItem(id);
+      setKeys([...Object.keys(sessionStorage)]);
+      setTotalTasks(Object.keys(sessionStorage).length);
+      setIsDelete(false);
     }
-    },[isUpdateClicked]);
+    },[isUpdateClicked, isDelete]);
   
 
 
@@ -45,6 +42,7 @@ const Task = ({ id, setKeys }) => {
             {!isUpdateClicked && <button onClick={() => setIsUpdateClicked(!isUpdateClicked)}>Update</button>}
             {isUpdateClicked && <div> <input type="text" name="" id="" value={updateName} onChange={(e) => setUpdateName(e.target.value)} /></div>}
             {isUpdateClicked && <button onClick={() => setIsUpdateClicked(!isUpdateClicked)} >Update</button>}
+            <button onClick={() => setIsDelete(true)} >Delete</button>
         </>;
 };
 

@@ -52,18 +52,15 @@ const Board = () => {
     <div className="container">
       <h2>Tasks ({totalTasks})</h2>
       <button>Clone Task</button>
-      {/* <button onClick={increment}>Create Task</button> */}
+
       {!isTaskClicked && <button onClick={() => setIsTaskClicked(!isTaskClicked)}>Create Task</button>}
       
       {isTaskClicked && <input type='text' value={taskName} onChange={(e) => setTaskName(e.target.value)} placeholder='Enter your task' ></input>}
       {isTaskClicked && <button onClick={increment} >Create</button>}
 
       <ul className='task-container'>
-      {/* {Array.from(Array(totalTasks).keys()).map((i) => (
-        <li key={i}><Task id={i}  /></li>
-      ))} */}
       {keys.map((i) => (
-        <li key={i}><Task id={i} setKeys={setKeys} /></li>
+        <li key={i}><Task id={i} setKeys={setKeys} setTotalTasks={setTotalTasks} /></li>
       ))}
       </ul>
     </div>
