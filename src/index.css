@@ -126,3 +126,23 @@ ul {
 .display-none{
   display: none;
 }
+.display-block
+{
+  display: block;
+}
+
+
+
+
+/* global */
+input{
+  padding: 2px;
+  border-radius: 8px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.clone-btn, .taskbtn{
+  margin-top: 5px;
+  margin-bottom: 5px;
+}

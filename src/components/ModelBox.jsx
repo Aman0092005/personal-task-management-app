@@ -5,7 +5,7 @@ import {useEffect, useState} from "react";
 
 
 
-function ModalBox({isOpen, setIsOpen, id, v, setKeys})
+function ModalBox({isOpen, setIsOpen, id, v, setKeys, isHover})
 {
     const[isStatus, setIsStatus] = useState(false);
     const[newStatus, setNewStatus] = useState('');

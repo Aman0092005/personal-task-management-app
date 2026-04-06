@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import ModalBox from './ModelBox';
+import Taskcard from './Taskcard';
 
 
 // eslint-disable-next-line react/prop-types
-const Task = ({ id, setKeys, setTotalTasks, v }) => {
+const Task = ({ id, setKeys, setTotalTasks, v, isDuplicate, setIsCloning, setCloneDeleteId, isCloning, setPreviousId, updateId, setUpdateId }) => {
 
   const [taskName, setTaskName] = useState('');
 
@@ -14,8 +14,8 @@ const Task = ({ id, setKeys, setTotalTasks, v }) => {
   const[isDelete, setIsDelete] = useState(false);
 
   const[isOpen,setIsOpen] = useState(false);
-  
 
+  const[isHover, setIsHover] = useState(false);
  
 
   useEffect(() => {
@@ -26,7 +26,7 @@ const Task = ({ id, setKeys, setTotalTasks, v }) => {
       const storedName = sessionStorage.getItem(id);
 
       if (storedName) {
-        // sessionStorage.removeItem(id)
+        sessionStorage.removeItem(id)
         sessionStorage.setItem(updateName, v);
         setKeys([...Object.entries(sessionStorage)]);
         setUpdateName('');
@@ -44,14 +44,27 @@ const Task = ({ id, setKeys, setTotalTasks, v }) => {
 
 
   return (
-            <div className='task-box-container' >
-            <p onClick={() => setIsOpen(true)} >{id}</p>
-            {!isUpdateClicked && <button onClick={() => setIsUpdateClicked(!isUpdateClicked)}>Update</button>}
-            {isUpdateClicked && <div> <input type="text" name="" id="" value={updateName} onChange={(e) => setUpdateName(e.target.value)} /></div>}
-            {isUpdateClicked && <button onClick={() => setIsUpdateClicked(!isUpdateClicked)} >Update</button>}
-            <button onClick={() => setIsDelete(true)} >Delete</button> 
-            <ModalBox  isOpen={isOpen} setIsOpen={setIsOpen} id={id} v={v} setKeys={setKeys} /> 
-            </div>
+            <Taskcard
+            isHover={isHover}
+            setIsHover={setIsHover}
+            isUpdateClicked={isUpdateClicked}
+            setIsUpdateClicked={setIsUpdateClicked}
+            updateName={updateName}
+            setUpdateName={setUpdateName}
+            isOpen={isOpen}
+            setIsOpen={setIsOpen}
+            setKeys={setKeys}
+            setIsDelete={setIsDelete}
+            id={id}
+            v={v}
+            isDuplicate={isDuplicate}
+            setIsCloning={setIsCloning}
+            setCloneDeleteId={setCloneDeleteId}
+            isCloning={isCloning}
+            setPreviousId={setPreviousId}
+            updateId={updateId}
+            setUpdateId={setUpdateId}
+            />
   )
 };
 
