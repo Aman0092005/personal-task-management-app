@@ -3,7 +3,7 @@ import ModalBox from './ModelBox';
 
 
 // eslint-disable-next-line react/prop-types
-const Task = ({ id, setKeys, setTotalTasks }) => {
+const Task = ({ id, setKeys, setTotalTasks, v }) => {
 
   const [taskName, setTaskName] = useState('');
 
@@ -16,6 +16,7 @@ const Task = ({ id, setKeys, setTotalTasks }) => {
   const[isOpen,setIsOpen] = useState(false);
   
 
+ 
 
   useEffect(() => {
 
@@ -25,15 +26,16 @@ const Task = ({ id, setKeys, setTotalTasks }) => {
       const storedName = sessionStorage.getItem(id);
 
       if (storedName) {
-        sessionStorage.removeItem(id)
-        sessionStorage.setItem(updateName, updateName);
-        updateName('');
+        // sessionStorage.removeItem(id)
+        sessionStorage.setItem(updateName, v);
+        setKeys([...Object.entries(sessionStorage)]);
+        setUpdateName('');
       }
-      setIsUpdateClicked('');
+      setIsUpdateClicked(false);
     }else if(isDelete)
     {
       sessionStorage.removeItem(id);
-      setKeys([...Object.keys(sessionStorage)]);
+      setKeys([...Object.entries(sessionStorage)]);
       setTotalTasks(Object.keys(sessionStorage).length);
       setIsDelete(false);
     }
@@ -42,14 +44,14 @@ const Task = ({ id, setKeys, setTotalTasks }) => {
 
 
   return (
-            <>
+            <div className='task-box-container' >
             <p onClick={() => setIsOpen(true)} >{id}</p>
             {!isUpdateClicked && <button onClick={() => setIsUpdateClicked(!isUpdateClicked)}>Update</button>}
             {isUpdateClicked && <div> <input type="text" name="" id="" value={updateName} onChange={(e) => setUpdateName(e.target.value)} /></div>}
             {isUpdateClicked && <button onClick={() => setIsUpdateClicked(!isUpdateClicked)} >Update</button>}
             <button onClick={() => setIsDelete(true)} >Delete</button> 
-            <ModalBox  isOpen={isOpen} setIsOpen={setIsOpen} id={id} /> 
-            </>
+            <ModalBox  isOpen={isOpen} setIsOpen={setIsOpen} id={id} v={v} setKeys={setKeys} /> 
+            </div>
   )
 };
 
